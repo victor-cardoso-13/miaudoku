@@ -6,7 +6,7 @@ import './estilo.css';
 import type { Fase, Unidade } from './motor/fase.ts';
 import { acharDica, type Dica } from './motor/dica.ts';
 import { apagarTodosX, definirX, desfazer, gatosPostos, guardar, novoJogo, porGato, preguica2, type Jogo } from './motor/jogo.ts';
-import { FASES_POR_TAMANHO, FOLGA_DUPLO_TOQUE, TAMANHOS, TEMPO_DUPLO_TOQUE_MS } from './motor/regras.ts';
+import { fasesDoTamanho, FOLGA_DUPLO_TOQUE, TAMANHOS, TEMPO_DUPLO_TOQUE_MS } from './motor/regras.ts';
 import { htmlBotaoPreguica, htmlCartaoDica, htmlConta, htmlEscolhaGatinho, htmlInicio, htmlJanela, htmlJogo, icone, montarGrade, textoSituacao } from './ui/desenho.ts';
 import { abrirTutorial, jaViuTutorial } from './ui/tutorial.ts';
 import { aplicarGatinho, idGatinho, svgGatinho } from './ui/gatinhos.ts';
@@ -57,7 +57,7 @@ function desenharInicio() {
   // prévia de verdade da fase em que cada tamanho está
   app.querySelectorAll<HTMLElement>('[data-previa]').forEach(async el => {
     const tam = Number(el.dataset.previa);
-    const atual = Math.min(progresso(salvo, tam).fase, FASES_POR_TAMANHO - 1);
+    const atual = Math.min(progresso(salvo, tam).fase, fasesDoTamanho(tam) - 1);
     const carregada = await carregarFase(tam, atual);
     if (carregada && el.isConnected) montarGrade(el, carregada.fase, { tocavel: false, grossa: 1.3 });
   });
@@ -72,8 +72,8 @@ function trocarSalvo(novo: typeof salvo) {
 
 async function abrirTamanho(tam: number) {
   const p = progresso(salvo, tam);
-  if (p.fase >= FASES_POR_TAMANHO) {
-    janela('🏆', `Você terminou as ${FASES_POR_TAMANHO} fases de ${tam}×${tam}!`, 'Quer jogar todas de novo, desde a Fase 1?', [
+  if (p.fase >= fasesDoTamanho(tam)) {
+    janela('🏆', `Você terminou as ${fasesDoTamanho(tam)} fases de ${tam}×${tam}!`, 'Quer jogar todas de novo, desde a Fase 1?', [
       { id: 'j-repetir', rotulo: 'Começar de novo', acao: () => {
         p.fase = 0;
         p.jogo = null;
@@ -288,7 +288,7 @@ function venceu() {
   p.jogo = null;
   tocar(salvo, n);
   salvar(salvo);
-  const ultima = p.fase >= FASES_POR_TAMANHO;
+  const ultima = p.fase >= fasesDoTamanho(n);
   setTimeout(() => tela === 'jogo' && janela('🎉' + svgGatinho(idGatinho(salvo.gatinho)), `Fase ${numero + 1} concluída!`, 'Todos os gatos têm seu cantinho.', [
     ultima
       ? { id: 'j-inicio', rotulo: 'Voltar ao início', acao: mostrarInicio }

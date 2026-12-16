@@ -33,19 +33,20 @@ export interface Tamanho {
    * de graça; nos tamanhos difíceis, as cores são maiores para dar mais trabalho.
    */
   menorCor: number;
+  /** Quantas fases numeradas esse tamanho tem. */
+  fases: number;
 }
 
 export const TAMANHOS: Tamanho[] = [
-  { n: 5, nivel: 'Fácil', menorCor: 1 },
-  { n: 6, nivel: 'Médio', menorCor: 1 },
-  { n: 7, nivel: 'Médio', menorCor: 1 },
-  { n: 8, nivel: 'Difícil', menorCor: 1 },
-  { n: 9, nivel: 'Muito difícil', menorCor: 4 },
-  { n: 10, nivel: 'Desafio', menorCor: 4 },
+  { n: 5, nivel: 'Fácil', menorCor: 1, fases: 1000 },
+  { n: 6, nivel: 'Médio', menorCor: 1, fases: 1000 },
+  { n: 7, nivel: 'Médio', menorCor: 1, fases: 1000 },
+  { n: 8, nivel: 'Difícil', menorCor: 1, fases: 1000 },
+  { n: 9, nivel: 'Muito difícil', menorCor: 4, fases: 1000 },
+  { n: 10, nivel: 'Desafio', menorCor: 4, fases: 1500 },
 ];
 
-/** Quantas fases numeradas cada tamanho tem (no máximo; o 5×5 pode ter menos). */
-export const FASES_POR_TAMANHO = 1000;
+export const fasesDoTamanho = (n: number) => TAMANHOS.find(t => t.n === n)!.fases;
 
 /** Uma cor por região. O nome aparece nas dicas ("a região rosa"). */
 export const CORES: { nome: string; fundo: string }[] = [
