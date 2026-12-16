@@ -1,7 +1,7 @@
 /**
  * O HTML de cada tela. Só monta o desenho; quem liga os toques é o main.ts.
  */
-import { CORES, FASES_POR_TAMANHO, TAMANHOS } from '../motor/regras.ts';
+import { CORES, TAMANHOS } from '../motor/regras.ts';
 import type { Fase } from '../motor/fase.ts';
 import { progresso, type Salvo } from './salvar.ts';
 import type { Situacao } from '../nuvem/sincronia.ts';
@@ -88,16 +88,16 @@ function botaoConta(email: string | null, situacao: Situacao) {
 }
 
 export function htmlInicio(s: Salvo, email: string | null, situacao: Situacao) {
-  const cartoes = TAMANHOS.map(({ n, nivel }) => {
+  const cartoes = TAMANHOS.map(({ n, nivel, fases }) => {
     const p = progresso(s, n);
-    const feitas = Math.min(p.fase, FASES_POR_TAMANHO);
-    const terminou = feitas >= FASES_POR_TAMANHO;
+    const feitas = Math.min(p.fase, fases);
+    const terminou = feitas >= fases;
     return `
       <button class="cartao" data-tamanho="${n}">
         <div class="grade previa" data-previa="${n}"></div>
         <div class="meio">
           <div class="tam">${n}×${n}${selo(nivel.toUpperCase(), nivel)}</div>
-          <div class="progresso"><div style="width:${Math.max(2, (feitas / FASES_POR_TAMANHO) * 100)}%"></div></div>
+          <div class="progresso"><div style="width:${Math.max(2, (feitas / fases) * 100)}%"></div></div>
         </div>
         <div class="fase">${terminou ? 'TODAS<b>🏆</b>' : `FASE<b>${feitas + 1}</b>`}</div>
         ${icone('seta', 'seta')}

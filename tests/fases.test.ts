@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readFileSync } from 'node:fs';
 import { chaveSemSimetria, contarSolucoes, deTexto, ehResposta, type Fase } from '../src/motor/fase.ts';
 import { acharDica, type Marca } from '../src/motor/dica.ts';
-import { FASES_POR_TAMANHO, TAMANHOS } from '../src/motor/regras.ts';
+import { TAMANHOS } from '../src/motor/regras.ts';
 
 function regioesConexas(f: Fase) {
   for (let r = 0; r < f.n; r++) {
@@ -46,14 +46,14 @@ function resolverConferindo(f: Fase): string | null {
   return marcas.filter(m => m === 'gato').length === f.n ? null : 'não terminou';
 }
 
-for (const { n, menorCor } of TAMANHOS) {
+for (const { n, menorCor, fases: quantas } of TAMANHOS) {
   const arquivo = new URL(`../src/fases/${n}.json`, import.meta.url);
   describe.skipIf(!existsSync(arquivo))(`fases ${n}×${n}`, () => {
     const textos: string[] = existsSync(arquivo) ? JSON.parse(readFileSync(arquivo, 'utf8')) : [];
     const fases = textos.map(deTexto);
 
-    it(`tem ${FASES_POR_TAMANHO} fases`, () => {
-      expect(fases.length).toBe(FASES_POR_TAMANHO);
+    it(`tem ${quantas} fases`, () => {
+      expect(fases.length).toBe(quantas);
     });
 
     it('nenhuma fase se repete (nem girada ou espelhada)', () => {

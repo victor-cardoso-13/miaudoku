@@ -13,9 +13,10 @@ O Mexe-Mexe e os outros jogos ficam em outras pastas/repositórios: **não mexa 
 ## Organização
 - `src/motor/` regras puras (fase, dica, gerador, jogo) — `src/motor/regras.ts` tem as regras da casa.
 - `src/ui/` telas (desenho, tutorial, gatinhos, salvar); `src/nuvem/` conta e progresso no Firebase.
-- `src/fases/N.json` 1.000 fases por tamanho, **congeladas** (não gerar de novo sem trocar a chave
-  `miaudoku:v1` em `src/ui/salvar.ts`). Gerador: `npm run gerar -- 9 10`.
-- `tests/` Vitest (inclui a conferência de todas as 6.000 fases).
+- `src/fases/N.json` 1.000 fases por tamanho (10×10: 1.500), **congeladas** (não gerar de novo sem trocar a chave
+  `miaudoku:v1` em `src/ui/salvar.ts`). Gerador: `npm run gerar -- 9 10`;
+  para ACRESCENTAR sem mexer nas antigas: aumente `fases` em `regras.ts` e rode `npm run gerar -- --mais 10 30`.
+- `tests/` Vitest (inclui a conferência de todas as 6.500 fases).
 
 ## Antes de publicar
 1. `npm test` e `npx tsc --noEmit -p .` (tudo passando).
